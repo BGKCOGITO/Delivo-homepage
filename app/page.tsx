@@ -9,7 +9,12 @@ const plans=[
  {name:"Premium Gold",price:"월 220,000원",desc:"인원과 조직 제한 없이 운영하는 대형 기업",items:["관리자 무제한","직원·기사 무제한","회사 채팅·팀 무제한","Premium 전체 기능"],tone:"gold"},
 ];
 const screenshots=[
- ["/images/company/dashboard.webp","운영 대시보드"],["/images/company/drivers.webp","기사관리"],["/images/company/schedule.webp","근무표"],["/images/company/routes.webp","노선관리"],["/images/company/settlement.webp","정산관리"],["/images/company/chat.webp","회사채팅"],
+ ["/images/company/dashboard.webp","운영 대시보드"],
+ ["/images/company/schedule.webp","근무표관리"],
+ ["/images/company/routes.webp","공지/업무센터"],
+ ["/images/company/chat.webp","업무 채팅방"],
+ ["/images/company/settlement.webp","메뉴"],
+ ["/images/company/drivers.webp","회사통계"],
 ];
 export default function Home(){return <main id="top"><Header/>
 <section className="hero"><div className="hero-grid"/><div className="shell hero-layout"><div className="hero-copy"><p className="kicker">DELIVO · DELIVERY OPERATIONS PLATFORM</p><h1>택배회사의 운영을<br/><span>하나의 흐름으로.</span></h1><p>회사와 기사, 근무와 휴무, 노선과 수량, 정산과 소통을 따로 관리하지 않도록 DELIVO가 웹과 앱으로 연결합니다.</p><div className="hero-actions"><a className="button primary" href="#ecosystem">앱 구성 보기</a><a className="button ghost" href="https://delivo-eight.vercel.app/pricing" target="_blank" rel="noreferrer">요금제 확인</a></div><div className="hero-proof"><div><b>현장 경험</b><span>택배기사·관리자 경험 기반</span></div><div><b>분리된 앱</b><span>회사와 기사에 맞는 화면</span></div><div><b>확장 구조</b><span>용차·구인구직까지 연결</span></div></div></div><div className="hero-preview"><div className="dashboard-preview"><div className="preview-side"><b>D</b><span>대시보드</span><span>기사관리</span><span>근무표</span><span>노선</span><span>정산</span></div><div className="preview-main"><div className="preview-title"><div><small>DELIVO COMPANY</small><h3>운영 대시보드</h3></div><i>Premium</i></div><div className="preview-stats"><article><small>재직 기사</small><b>11</b></article><article><small>오늘 휴무</small><b>2</b></article><article><small>확인 필요</small><b>3</b></article></div><div className="preview-chart"><span/><span/><span/><span/><span/><span/></div><div className="preview-rows"><div><b>근무표 변경</b><span>2건 승인 대기</span></div><div><b>회사 공지</b><span>기사 9명 확인</span></div></div></div></div><div className="driver-phone"><div className="phone-head"><span>D</span><b>DELIVO 기사</b></div><small>8월 수입</small><strong>4,286,000원</strong><div className="phone-count"><span>배송<b>186</b></span><span>회수<b>4</b></span></div><div className="phone-menu"><i>달력</i><i>공지</i><i>채팅</i><i>내정보</i></div></div></div></div></section>
