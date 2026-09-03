@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 
+const COMPANY_PLAY = "https://play.google.com/store/apps/details?id=kr.co.bgk.delivo.company";
+const DRIVER_PLAY = "https://play.google.com/store/apps/details?id=kr.co.bgk.delivo.driver";
+
 const apps = {
   company: {
     name: "회사앱",
@@ -71,6 +74,19 @@ export default function AppShowcase() {
             ))}
           </ul>
           <p>앱별 대표 색상과 사용 목적을 분리해 필요한 정보만 빠르게 확인할 수 있도록 설계했습니다.</p>
+          {active === "company" && (
+            <a className="app-play-link" href={COMPANY_PLAY} target="_blank" rel="noreferrer">
+              Google Play에서 회사앱 설치 →
+            </a>
+          )}
+          {active === "driver" && (
+            <div className="app-play-wrap">
+              <a className="app-play-link" href={DRIVER_PLAY} target="_blank" rel="noreferrer">
+                Google Play에서 기사앱 설치 →
+              </a>
+              <small>회사 초대 후 사용 가능합니다.</small>
+            </div>
+          )}
         </div>
 
         <div className="app-device">

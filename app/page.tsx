@@ -6,6 +6,8 @@ const COMPANY_WEB = "https://delivo-eight.vercel.app";
 const COMPANY_PRICING = `${COMPANY_WEB}/pricing`;
 const COMPANY_LOGIN = `${COMPANY_WEB}/auth/login`;
 const KAKAO = "http://pf.kakao.com/_zXkBX";
+const COMPANY_PLAY = "https://play.google.com/store/apps/details?id=kr.co.bgk.delivo.company";
+const DRIVER_PLAY = "https://play.google.com/store/apps/details?id=kr.co.bgk.delivo.driver";
 
 const plans = [
   {
@@ -256,6 +258,12 @@ export default function Home() {
             <a className="button primary" href={COMPANY_WEB} target="_blank" rel="noreferrer">
               회사웹에서 무료 시작
             </a>
+            <a className="button app-company-button" href={COMPANY_PLAY} target="_blank" rel="noreferrer">
+              회사앱 설치
+            </a>
+            <a className="button app-driver-button" href={DRIVER_PLAY} target="_blank" rel="noreferrer">
+              기사앱 설치
+            </a>
             <a className="button start-secondary" href={COMPANY_PRICING} target="_blank" rel="noreferrer">
               요금제 확인
             </a>
@@ -381,12 +389,12 @@ export default function Home() {
             <article>
               <b>회사앱</b>
               <span className="live">출시</span>
-              <p>기사·근무·노선·정산·운영관리</p>
+              <p>기사·근무·노선·정산·운영관리 · <a href={COMPANY_PLAY} target="_blank" rel="noreferrer">설치 →</a></p>
             </article>
             <article>
               <b>기사앱</b>
               <span className="live">출시</span>
-              <p>달력·수량·수입·공지·회사채팅</p>
+              <p>달력·수량·수입·공지·회사채팅 · <a href={DRIVER_PLAY} target="_blank" rel="noreferrer">설치 →</a><small>회사 초대 후 사용</small></p>
             </article>
             <article>
               <b>용차앱</b>
@@ -417,7 +425,13 @@ export default function Home() {
             <a className="button primary" href={COMPANY_WEB} target="_blank" rel="noreferrer">
               회사웹 무료 시작
             </a>
-            <a className="button white" href={COMPANY_LOGIN} target="_blank" rel="noreferrer">
+            <a className="button white" href={COMPANY_PLAY} target="_blank" rel="noreferrer">
+              회사앱 설치
+            </a>
+            <a className="button driver-store" href={DRIVER_PLAY} target="_blank" rel="noreferrer">
+              기사앱 설치
+            </a>
+            <a className="button outline" href={COMPANY_LOGIN} target="_blank" rel="noreferrer">
               회사 로그인
             </a>
             <a className="button outline" href={COMPANY_PRICING} target="_blank" rel="noreferrer">
