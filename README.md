@@ -3,11 +3,16 @@
 ## Domain
 Recommended: `https://delivo.bgkcogito.co.kr`
 
+## Customer flow
+`광고 → DELIVO 홈페이지 → 회사웹 → 회사 무료가입 → 회사 등록 → 기사 초대 → 기사앱 설치`
+
 ## Content
 - Company app / Driver app / Yongcha app / Delivo jobs overview
 - Actual company-app screenshots
 - Basic / Premium / Premium Gold pricing
-- Release status and customer center
+- Company and driver apps released on Google Play
+- Delivo jobs release preparation status
+- Company-web onboarding flow and release status
 
 ## Deploy
 ```powershell
