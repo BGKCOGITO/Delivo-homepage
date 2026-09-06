@@ -1,24 +1,46 @@
-# DELIVO Official Homepage
+# DELIVO 홈페이지 v1.2.0
 
-## Domain
-Recommended: `https://delivo.bgkcogito.co.kr`
+택배 대리점 대표·관리자 대상 회사 가입·카카오 상담 랜딩페이지.
+기존 로고와 실제 회사앱 화면을 유지하면서 중복 소개를 줄이고 가입/상담 진입을 앞쪽에 배치했습니다.
 
-## Customer flow
-`광고 → DELIVO 홈페이지 → 회사웹 → 회사 무료가입 → 회사 등록 → 기사 초대 → 기사앱 설치`
-
-## Content
-- Company app / Driver app / Yongcha app / Delivo jobs overview
-- Actual company-app screenshots
-- Basic / Premium / Premium Gold pricing
-- Company and driver apps released on Google Play
-- Delivo jobs release preparation status
-- Company-web onboarding flow and release status
-
-## Deploy
+## 시작
 ```powershell
-npm install
+npm ci
+npm run check
+npm run typecheck
+npm run lint
 npm run build
+```
+빌드 성공을 확인한 뒤 기존 **delivo-homepage** 프로젝트로 배포하세요.
+```powershell
 vercel --prod
 ```
 
-After deployment, connect `delivo.bgkcogito.co.kr` to this Vercel project and keep the operational service at `https://delivo-eight.vercel.app`.
+`delivo` 회사웹 프로젝트가 아닙니다. 배포 연결이 없는 새 폴더라면 `vercel link`로 기존 `delivo-homepage` 프로젝트를 선택하세요. 새 프로젝트 생성 또는 회사웹 프로젝트 선택을 하지 마세요.
+
+## 파일 적용
+기존 홈페이지 폴더를 백업한 뒤 ZIP 안 `Delivo-homepage-main` 폴더의 **내용물**을 기존 홈페이지 프로젝트에 덮어씁니다. `.vercel` 등 기존 로컬 배포 연결 정보는 유지하세요.
+이전 `components/AppShowcase.tsx`는 새 페이지에서 사용하지 않습니다. 기존 폴더에 남아 있어도 화면에는 나타나지 않으며 삭제해도 됩니다.
+
+## 핵심 변경
+- `회사 무료가입` → 회사웹 `/auth/signup` 바로 이동, 같은 탭 사용
+- 가입 전 카카오 상담을 첫 화면·중간·하단·모바일 고정 영역에 제공
+- 실제 회사앱 화면 6종 탭/확대 보기
+- Basic 무료 범위와 Premium 정산 기능 분리
+- 원본의 고객용 7단계 광고 흐름을 실제 이용 준비 3단계로 축약
+- 회사 등록·이메일 인증에 막혔을 때 도움 요청 안내
+- 설치 버튼 유지, jobs·용차는 아래쪽 작은 준비 상태 안내
+- 알려진 UTM을 회사웹에 전달; 클릭 이벤트 연결 지점 마련(수집도구 연결 별도)
+
+자세한 변경: `README_FINAL_UPDATE.md`
+작업 기준: `DELIVO_HOMEPAGE_MASTER.md`
+검증 범위·미완료 항목: `PROJECT_STATUS.md`, `TEST_REPORT.md`
+
+## 반드시 구분
+이번 파일은 공개 홈페이지 교체본입니다. **이메일 인증·사업자 승인·실제 회원가입 저장을 수정한 파일이 아닙니다.** 배포 이후 새 대표 계정으로 이메일 인증 → 회사 등록 → 승인까지 별도로 확인하세요.
+
+## 개발환경
+원본 버전을 유지합니다: Next.js 16.2.10 / React 19.2.4 / TypeScript.
+새 필수 외부 서비스나 환경변수는 없습니다. 사용 가능한 Node.js 버전은 해당 Next.js 요구사항과 기존 Vercel 설정을 따르세요.
+
+현재 제작 환경에서는 npm registry DNS 연결 실패로 의존성을 설치하지 못해 Next 정식 빌드·전체 타입 검사·ESLint 실행을 완료하지 못했습니다. 별도 브라우저 호환 렌더 환경에서 PC·모바일 레이아웃과 클릭 동작, 소스 문법 및 링크 변환 로직을 점검했습니다.

@@ -1,477 +1,80 @@
 import Image from "next/image";
 import Header from "@/components/Header";
-import AppShowcase from "@/components/AppShowcase";
+import Icon from "@/components/Icon";
+import ActionLink from "@/components/ActionLink";
+import ScreenGallery from "@/components/ScreenGallery";
+import InquiryTemplate from "@/components/InquiryTemplate";
+import LandingEvents from "@/components/LandingEvents";
+import { SITE } from "@/lib/site";
 
-const COMPANY_WEB = "https://delivo-eight.vercel.app";
-const COMPANY_PRICING = `${COMPANY_WEB}/pricing`;
-const COMPANY_LOGIN = `${COMPANY_WEB}/auth/login`;
-const KAKAO = "http://pf.kakao.com/_zXkBX";
-const COMPANY_PLAY = "https://play.google.com/store/apps/details?id=kr.co.bgk.delivo.company";
-const DRIVER_PLAY = "https://play.google.com/store/apps/details?id=kr.co.bgk.delivo.driver";
-
-const plans = [
-  {
-    name: "Basic",
-    price: "무료",
-    desc: "작은 팀이 DELIVO를 시작하는 기본 플랜",
-    items: ["관리자 최대 2명", "직원·기사 최대 50명", "회사 채팅 3개 · 팀 3개", "기사·근무표·노선 기본관리"],
-    tone: "basic",
-  },
-  {
-    name: "Premium",
-    price: "월 110,000원",
-    desc: "운영통계와 정산까지 필요한 성장 기업",
-    items: ["관리자 최대 5명", "직원·기사 최대 150명", "회사 채팅 10개 · 팀 10개", "운영통계·정산·공지업무·교육검사", "회사 브랜드·로그·엑셀 다운로드"],
-    tone: "premium",
-  },
-  {
-    name: "Premium Gold",
-    price: "월 220,000원",
-    desc: "인원과 조직 제한 없이 운영하는 대형 기업",
-    items: ["관리자 무제한", "직원·기사 무제한", "회사 채팅·팀 무제한", "Premium 전체 기능"],
-    tone: "gold",
-  },
-];
-
-const screenshots = [
-  ["/images/company/dashboard.webp", "운영 대시보드"],
-  ["/images/company/drivers.webp", "근무표관리"],
-  ["/images/company/schedule.webp", "공지/업무센터"],
-  ["/images/company/routes.webp", "업무 채팅방"],
-  ["/images/company/settlement.webp", "메뉴"],
-  ["/images/company/chat.webp", "회사통계"],
-];
-
-const startSteps = [
-  { no: "01", title: "광고", desc: "광고에서 DELIVO를 확인하고 공식 홈페이지로 이동합니다." },
-  { no: "02", title: "DELIVO 홈페이지", desc: "기능·요금·앱 구성과 출시 현황을 먼저 살펴봅니다." },
-  { no: "03", title: "회사웹", desc: "업무를 시작할 회사 전용 웹으로 이동합니다." },
-  { no: "04", title: "회사 무료가입", desc: "회사웹에서 대표 계정을 무료로 만듭니다." },
-  { no: "05", title: "회사 등록", desc: "업체 정보와 운영에 필요한 기본정보를 등록합니다." },
-  { no: "06", title: "기사 초대", desc: "초대코드 또는 안내를 전달해 소속 기사를 연결합니다." },
-  { no: "07", title: "기사앱 설치", desc: "기사가 Google Play에서 기사앱을 설치하고 회사와 연결합니다." },
+const faqs = [
+  { question: "무료로 어디까지 사용할 수 있나요?", answer: "Basic에서는 관리자 최대 2명, 직원·기사 최대 50명, 회사 채팅 3개·팀 3개를 기준으로 기사·근무표·노선 기본관리를 사용할 수 있습니다. 운영통계·정산·공지업무·교육검사 등 고급 기능은 Premium 이상에서 제공합니다. 자세한 범위는 회사웹의 요금 안내를 확인해 주세요." },
+  { question: "회사앱부터 설치해야 하나요?", answer: "아니요. 홈페이지의 ‘회사 무료가입’에서 회사웹 가입 화면으로 바로 이동할 수 있습니다. 회사웹으로 가입·회사 등록을 진행하고, 휴대폰에서 업무를 관리할 때 회사앱을 설치하면 됩니다. 기사와 업무를 연결하려면 회사 초대 후 기사앱을 이용해 주세요." },
+  { question: "회사 등록에는 무엇이 필요한가요?", answer: "회사 대표 계정을 만든 뒤 이메일 인증과 회사 등록을 진행합니다. 회사 정보와 사업자등록증 확인·승인이 필요하며, 기존 인증 및 승인 절차는 그대로 적용됩니다. 준비나 진행 방법이 궁금하다면 가입 전에도 카카오 고객센터로 문의할 수 있습니다." },
+  { question: "이메일 인증이나 가입이 진행되지 않으면 어떻게 하나요?", answer: "스팸메일함과 입력한 이메일 주소를 먼저 확인해 주세요. 인증이 계속되지 않으면 카카오 고객센터에 막힌 단계와 오류 화면을 보내주세요. 비밀번호나 인증번호는 보내지 마세요. 회사 등록·기사 초대 과정도 함께 문의할 수 있습니다." },
+  { question: "지금 쓰는 엑셀이나 카톡을 모두 바꿔야 하나요?", answer: "처음부터 모든 업무를 옮기기보다 근무표나 노선처럼 필요한 업무부터 적용 범위를 정해 보세요. 기존 자료를 어떤 방식으로 옮기고 병행할지는 자료 형식과 현재 운영 방식에 따라 확인이 필요합니다. 상담 시 지금 사용하는 방식을 알려주시면 시작 방법을 함께 살펴봅니다." },
 ];
 
 export default function Home() {
-  return (
-    <main id="top">
-      <Header />
-
+  return <>
+    <a className="skip-link" href="#main">본문으로 바로가기</a>
+    <div id="top"/>
+    <Header/>
+    <main id="main">
       <section className="hero">
-        <div className="hero-grid" />
         <div className="shell hero-layout">
           <div className="hero-copy">
-            <p className="kicker">DELIVO · DELIVERY OPERATIONS PLATFORM</p>
-            <h1>
-              택배회사의 운영을
-              <br />
-              <span>하나의 흐름으로.</span>
-            </h1>
-            <p>
-              회사와 기사, 근무와 휴무, 노선과 수량, 정산과 소통을 따로 관리하지 않도록 DELIVO가 웹과 앱으로 연결합니다.
-            </p>
-            <div className="hero-actions">
-              <a className="button primary" href={COMPANY_WEB} target="_blank" rel="noreferrer">
-                회사웹에서 무료 시작
-              </a>
-              <a className="button ghost" href="#start">
-                시작 순서 보기
-              </a>
-            </div>
-            <div className="hero-proof">
-              <div>
-                <b>현장 경험</b>
-                <span>택배기사·관리자 경험 기반</span>
-              </div>
-              <div>
-                <b>정식 출시</b>
-                <span>회사앱·기사앱 Google Play 제공</span>
-              </div>
-              <div>
-                <b>웹부터 시작</b>
-                <span>회사 가입 후 기사를 초대하는 구조</span>
-              </div>
-            </div>
+            <p className="audience-label"><span className="dot blue"/>택배 대리점 대표·관리자 전용</p>
+            <h1>노선표 고치고,<br/>다시 공유하는 일.<br/><span>이제 한곳에서.</span></h1>
+            <p className="hero-description">기사·근무표·노선을 회사웹과 앱에서 관리하고,<br className="desktop-break"/> 변경된 업무를 기사앱으로 연결하세요.</p>
+            <div className="free-summary"><span>Basic 무료</span><p>관리자 2명 · 직원·기사 최대 50명</p></div>
+            <div className="hero-actions"><ActionLink kind="signup" placement="hero" className="button primary">회사 무료가입</ActionLink><ActionLink kind="kakao" placement="hero" className="button secondary">가입 전 카카오 상담</ActionLink></div>
+            <p className="hero-help">앱 설치 전에 웹으로 시작할 수 있습니다.<br className="mobile-break"/> 정산 등 고급 기능은 Premium에서 제공합니다.</p>
+            <a className="screen-jump" href="#screens"><Icon name="down"/>가입 없이 실제 화면 먼저 보기</a>
           </div>
-
-          <div className="hero-preview">
-            <div className="dashboard-preview">
-              <div className="preview-side">
-                <b>D</b>
-                <span>대시보드</span>
-                <span>기사관리</span>
-                <span>근무표</span>
-                <span>노선</span>
-                <span>정산</span>
-              </div>
-              <div className="preview-main">
-                <div className="preview-title">
-                  <div>
-                    <small>DELIVO COMPANY</small>
-                    <h3>운영 대시보드</h3>
-                  </div>
-                  <i>Premium</i>
-                </div>
-                <div className="preview-stats">
-                  <article>
-                    <small>재직 기사</small>
-                    <b>11</b>
-                  </article>
-                  <article>
-                    <small>오늘 휴무</small>
-                    <b>2</b>
-                  </article>
-                  <article>
-                    <small>확인 필요</small>
-                    <b>3</b>
-                  </article>
-                </div>
-                <div className="preview-chart">
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <div className="preview-rows">
-                  <div>
-                    <b>근무표 변경</b>
-                    <span>2건 승인 대기</span>
-                  </div>
-                  <div>
-                    <b>회사 공지</b>
-                    <span>기사 9명 확인</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="driver-phone">
-              <div className="phone-head">
-                <span>D</span>
-                <b>DELIVO 기사</b>
-              </div>
-              <small>8월 수입</small>
-              <strong>4,286,000원</strong>
-              <div className="phone-count">
-                <span>
-                  배송<b>186</b>
-                </span>
-                <span>
-                  회수<b>4</b>
-                </span>
-              </div>
-              <div className="phone-menu">
-                <i>달력</i>
-                <i>공지</i>
-                <i>채팅</i>
-                <i>내정보</i>
-              </div>
+          <div className="hero-visual">
+            <div className="visual-topline"><span>COMPANY <span aria-hidden="true">→</span> DRIVER</span><span className="visual-tag">연결되는 업무</span></div>
+            <div className="visual-layout">
+              <div className="workflow-mini"><h2>회사에서 관리하고,<br/>기사앱으로 전달.</h2><div className="mini-step"><span className="mini-icon"><Icon name="route"/></span><div><small>회사웹 · 회사앱</small><b>노선·근무표 수정</b></div></div><div className="mini-connector" aria-hidden="true"/><div className="mini-step"><span className="mini-icon"><Icon name="check"/></span><div><small>변경내용 확인</small><b>저장</b></div></div><div className="mini-connector" aria-hidden="true"/><div className="mini-step driver"><span className="mini-icon"><Icon name="bell"/></span><div><small>기사앱</small><b>반영·알림</b></div></div><p>수정부터 전달까지<br/>흐름이 끊기지 않도록.</p></div>
+              <figure className="hero-phone"><div className="phone-label"><span className="dot blue"/>실제 회사앱</div><Image src="/images/company/dashboard.webp" alt="DELIVO 회사앱 운영 현황. 테스트 계정의 실제 화면입니다." width={620} height={1198} sizes="(max-width: 600px) 182px, (max-width: 1050px) 238px, 242px" className="hero-screen" preload/><figcaption>테스트 계정 화면 예시</figcaption></figure>
             </div>
           </div>
         </div>
-      </section>
-
-      <section className="proof-bar">
-        <div className="shell proof-grid">
-          <article>
-            <span>01</span>
-            <b>회사와 기사 분리</b>
-            <p>역할별로 필요한 메뉴만 제공합니다.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <b>업무 데이터 연결</b>
-            <p>근무·노선·수량·정산이 이어집니다.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <b>앱 알림·채팅</b>
-            <p>업무 변경을 놓치지 않도록 전달합니다.</p>
-          </article>
-          <article>
-            <span>04</span>
-            <b>회사웹 무료 시작</b>
-            <p>회사 가입 후 기사앱을 연결합니다.</p>
-          </article>
-        </div>
+        <div className="shell hero-trust"><div><Icon name="users"/><span>택배기사·관리자 <b>현장 경험 기반</b></span></div><div><Icon name="monitor"/><span><b>회사웹·앱</b>과 기사앱 연결</span></div><div><Icon name="mobile"/><span>회사앱·기사앱 <b>Google Play 출시</b></span></div></div>
       </section>
 
       <section id="about" className="section shell">
-        <div className="intro split">
-          <div>
-            <p className="kicker dark">WHY DELIVO</p>
-            <h2>
-              엑셀, 단톡방, 개인 장부에
-              <br />
-              나뉜 운영을 한곳으로.
-            </h2>
-          </div>
-          <p>
-            택배회사의 운영은 기사 수만 늘어도 근무표, 휴무, 노선, 수량, 정산과 공지가 복잡해집니다. DELIVO는 현장에서 실제로 반복되는 업무를 기준으로 설계했습니다.
-          </p>
+        <span id="features" className="anchor-alias"/>
+        <div className="section-heading split"><div><p className="eyebrow">하던 업무는 그대로, 전달은 더 간단하게</p><h2>다시 옮기고, 다시 보내는<br/>반복을 줄이세요.</h2></div><p>여러 곳에 흩어진 운영 업무를<br/>회사와 기사가 함께 확인하는 흐름으로.</p></div>
+        <div className="workflow-grid">
+          <article className="workflow-card"><div className="workflow-head"><div className="feature-icon"><Icon name="route"/></div><span className="pill basic">노선 기본관리 · Basic</span></div><h3>노선을 바꿀 때마다<br/>다시 공유하고 있다면.</h3><div className="before-flow"><small>기존 방식</small><p>노선 변경 <span>→</span> 엑셀·시트 수정<br/>카톡·메신저로 기사에게 다시 전달</p></div><div className="after-flow"><small>DELIVO에서는</small><p>회사에서 노선 수정 <span>→</span> 저장<br/><strong>기사앱에 반영·알림</strong></p></div></article>
+          <article className="workflow-card"><div className="workflow-head"><div className="feature-icon"><Icon name="send"/></div><span className="pill premium">정산관리 · Premium</span></div><h3>기사별 정산자료를<br/>하나씩 보내고 있다면.</h3><div className="before-flow"><small>기존 방식</small><p>기사별 정산자료 정리<br/>메일·메신저로 각각 발송</p></div><div className="after-flow"><small>DELIVO에서는</small><p>기사별 자료 업로드 <span>→</span> 발송<br/><strong>정산자료 관리와 전달을 한곳에서</strong></p></div></article>
         </div>
-        <div className="problem-grid">
-          <article>
-            <span>BEFORE</span>
-            <h3>정보가 여러 곳에 흩어집니다.</h3>
-            <ul>
-              <li>엑셀 근무표와 개인 메신저</li>
-              <li>기사별 수량·단가 수기 계산</li>
-              <li>공지 확인 여부 파악 어려움</li>
-            </ul>
-          </article>
-          <article>
-            <span>AFTER</span>
-            <h3>하나의 운영 흐름으로 연결됩니다.</h3>
-            <ul>
-              <li>회사 Web·App에서 전체 운영 확인</li>
-              <li>기사 App에서 일정·수량·수입 관리</li>
-              <li>정산·공지·채팅·알림 통합</li>
-            </ul>
-          </article>
-        </div>
+        <p className="section-caption">노선·근무표 기본관리는 Basic, 정산 등 고급 기능은 Premium에서 이용합니다. 앱 알림은 기기의 알림 허용과 연결 상태에 따라 달라질 수 있습니다.</p>
       </section>
 
-      <section id="start" className="section start-section">
-        <div className="shell">
-          <div className="intro centered">
-            <p className="kicker dark">GET STARTED</p>
-            <h2>
-              광고에서 회사 가입,
-              <br />
-              기사 연결까지 순서대로.
-            </h2>
-            <p>처음 방문한 회사가 홈페이지에서 서비스를 이해한 뒤 회사웹에서 무료로 시작하고, 마지막에 기사를 초대하도록 구성했습니다.</p>
-          </div>
-          <div className="start-grid">
-            {startSteps.map((step) => (
-              <article key={step.no}>
-                <span>{step.no}</span>
-                <h3>{step.title}</h3>
-                <p>{step.desc}</p>
-              </article>
-            ))}
-          </div>
-          <div className="start-actions">
-            <a className="button primary" href={COMPANY_WEB} target="_blank" rel="noreferrer">
-              회사웹에서 무료 시작
-            </a>
-            <a className="button app-company-button" href={COMPANY_PLAY} target="_blank" rel="noreferrer">
-              회사앱 설치
-            </a>
-            <a className="button app-driver-button" href={DRIVER_PLAY} target="_blank" rel="noreferrer">
-              기사앱 설치
-            </a>
-            <a className="button start-secondary" href={COMPANY_PRICING} target="_blank" rel="noreferrer">
-              요금제 확인
-            </a>
-          </div>
-        </div>
+      <section id="screens" className="section soft-section"><div className="shell"><div className="section-heading"><p className="eyebrow">가입 전에 확인하세요</p><h2>설명보다, 실제 화면으로.</h2><p>우리 대리점 업무에 맞는지 먼저 살펴보세요.<br/>화면을 선택하면 크게 확인할 수 있습니다.</p></div><ScreenGallery/><div className="inline-cta"><p>지금 쓰는 방식과 맞을지 궁금하신가요?</p><ActionLink kind="kakao" placement="screens" className="button secondary small">우리 대리점 도입 상담</ActionLink></div></div></section>
+
+      <section id="pricing" className="section shell"><div className="section-heading split"><div><p className="eyebrow">무료 범위부터 명확하게</p><h2>기본 운영은 무료로.<br/>필요할 때 더 넓게.</h2></div><p>무료와 유료 기능을 구분해 선택하세요.<br/>아래 유료 요금은 모두 부가가치세 포함입니다.</p></div>
+        <div className="pricing-grid">
+          <article className="plan-card free-plan"><div className="plan-top"><span>Basic</span><b>무료로 시작</b></div><h3>0<span>원</span></h3><p>기사·근무표·노선 기본관리부터.</p><ul className="check-list"><li><Icon name="check"/>관리자 최대 2명</li><li><Icon name="check"/>직원·기사 최대 50명</li><li><Icon name="check"/>회사 채팅 3개 · 팀 3개</li><li><Icon name="check"/>기사·근무표·노선 기본관리</li></ul><div className="plan-bottom"><ActionLink kind="signup" placement="pricing_basic" className="button primary">Basic 무료가입</ActionLink><small>정산·운영통계 등 고급 기능은 제외됩니다.</small></div></article>
+          <article className="plan-card"><div className="plan-top"><span>Premium</span><b className="subtle">정산·운영 확장</b></div><h3>110,000<span>원 / 월</span></h3><p>정산과 운영통계가 필요한 대리점에.</p><ul className="check-list"><li><Icon name="check"/>관리자 최대 5명 · 직원·기사 최대 150명</li><li><Icon name="check"/>회사 채팅 10개 · 팀 10개</li><li><Icon name="check"/>운영통계·정산·공지업무·교육검사</li><li><Icon name="check"/>회사 브랜드·로그·엑셀 다운로드</li></ul><div className="plan-bottom"><ActionLink kind="kakao" placement="pricing_premium" className="button secondary">Premium 체험·도입 문의</ActionLink><small>체험 가능 범위와 조건은 상담 시 안내합니다.</small></div></article>
+          <article className="plan-card"><div className="plan-top"><span>Premium Gold</span><b className="subtle">조직 규모 확장</b></div><h3>220,000<span>원 / 월</span></h3><p>인원과 조직 규모가 큰 회사에.</p><ul className="check-list"><li><Icon name="check"/>관리자·직원·기사 무제한</li><li><Icon name="check"/>회사 채팅·팀 무제한</li><li><Icon name="check"/>Premium 전체 기능</li></ul><div className="plan-bottom"><ActionLink kind="kakao" placement="pricing_gold" className="button secondary">도입 범위 상담</ActionLink><small>회사에 필요한 운영 범위를 함께 확인합니다.</small></div></article>
+        </div><div className="pricing-footer"><span>결제수단과 구독 시작 방법은 회사웹의 최신 안내를 확인해 주세요.</span><a href={SITE.pricing}>요금제 상세보기 <Icon name="arrow"/></a></div>
       </section>
 
-      <section id="ecosystem" className="section ecosystem">
-        <div className="shell">
-          <div className="intro centered">
-            <p className="kicker dark">DELIVO ECOSYSTEM</p>
-            <h2>
-              한 개의 앱에 모두 넣지 않고,
-              <br />
-              사용 목적에 맞게 네 가지로 나눴습니다.
-            </h2>
-            <p>회사 운영, 기사 업무, 용차 배차, 구인구직을 목적에 맞는 별도 서비스로 구성합니다.</p>
-          </div>
-          <AppShowcase />
-        </div>
-      </section>
+      <section id="start" className="section start-section"><div className="shell"><div className="section-heading"><p className="eyebrow">처음부터 전부 옮기지 않아도 됩니다</p><h2>근무표·노선부터 시작하세요.</h2><p>회사웹에서 준비하고, 기사앱으로 연결합니다.</p></div><ol className="start-steps"><li><span className="step-number">01</span><h3>회사 계정 만들기</h3><p>대표 계정을 만들고<br/>이메일 인증을 진행합니다.</p></li><li><span className="step-number">02</span><h3>회사 등록·승인</h3><p>회사 정보와 사업자등록증을 제출하고<br/>확인·승인을 받습니다.</p></li><li><span className="step-number">03</span><h3>기사 초대·업무 시작</h3><p>초대코드로 기사앱을 연결하고<br/>필요한 업무부터 사용합니다.</p></li></ol><div className="start-support"><Icon name="chat"/><p>가입·이메일 인증·회사 등록이 막히면 <ActionLink kind="kakao" placement="onboarding_help" showIcon={false}>카카오 고객센터에 문의하세요.</ActionLink><br/><span>비밀번호나 인증번호는 보내지 마세요.</span></p></div></div></section>
 
-      <section id="features" className="section shell">
-        <div className="intro split">
-          <div>
-            <p className="kicker dark">CORE OPERATIONS</p>
-            <h2>
-              회사와 기사가 매일 사용하는
-              <br />
-              핵심 업무부터 정리합니다.
-            </h2>
-          </div>
-          <p>과하게 복잡한 기능보다 한눈에 확인하고 바로 처리할 수 있는 운영 흐름을 우선했습니다.</p>
-        </div>
-        <div className="feature-grid">
-          {[
-            ["기사·권한", "대표·관리자·고정기사·백업기사 역할과 접근범위"],
-            ["근무표·휴무", "주간 일정, 추가휴무 신청과 승인"],
-            ["노선·백업", "고정노선과 백업기사 배정"],
-            ["배송·회수 수량", "기사 입력 수량과 개인 단가 기반 수입"],
-            ["운영통계·정산", "월별 현황과 회사 정산업무"],
-            ["공지·업무", "확인 여부와 업무 체크"],
-            ["회사 채팅", "회사·팀 단위 업무 소통"],
-            ["교육·검사", "회사에서 필요한 교육과 검사 상태 관리"],
-          ].map(([title, description], index) => (
-            <article key={title}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <section id="contact" className="section shell"><div className="consultation"><div className="consultation-copy"><p className="eyebrow">가입이 고민될 때</p><h2>“우리 대리점에도 맞을까요?”<br/>먼저 물어보세요.</h2><p>쓰고 계신 노선표나 근무표가 어떤 방식인지,<br/>어떤 업무가 가장 번거로운지만 알려주세요.</p><div className="consultation-tags"><span>가입 전 상담 가능</span><span>초기 설정 방법 안내</span><span>Premium 체험 문의</span></div></div><div className="consultation-actions"><ActionLink kind="kakao" placement="consultation" className="button kakao-solid">카카오로 도입 상담</ActionLink><ActionLink kind="phone" placement="consultation" className="button white-outline">전화 {SITE.phone}</ActionLink><InquiryTemplate/><p className="consultation-note">문의만으로 회사 가입이나 유료 구독이 진행되지 않습니다.</p></div></div></section>
 
-      <section className="section screen-section">
-        <div className="shell">
-          <div className="intro centered">
-            <p className="kicker dark">ACTUAL COMPANY APP</p>
-            <h2>
-              실제 회사앱 화면으로
-              <br />
-              운영 구조를 확인하세요.
-            </h2>
-            <p>Google Play에 정식 출시된 DELIVO 회사앱의 실제 화면입니다.</p>
-          </div>
-          <div className="screen-grid">
-            {screenshots.map(([src, title]) => (
-              <figure key={src}>
-                <div>
-                  <Image src={src} alt={title} fill sizes="(max-width:700px) 70vw, 280px" className="cover-top" />
-                </div>
-                <figcaption>{title}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
+      <section id="ecosystem" className="section apps-section shell"><div className="section-heading split"><div><p className="eyebrow">필요할 때 앱으로도</p><h2>회사는 회사앱.<br/>기사는 기사앱.</h2></div><p>회사 가입은 웹에서 먼저 진행할 수 있습니다.<br/>회사앱과 기사앱은 Google Play에 출시되어 있습니다.</p></div><div className="app-install-grid"><article className="app-install company"><span className="app-icon"><Icon name="monitor" width={28} height={28}/></span><div><div className="app-title"><h3>DELIVO 회사앱</h3><span>출시</span></div><p>대표·관리자의 근무표·노선·회사 운영</p><ActionLink kind="company_app" placement="apps" className="app-store-link">Google Play에서 회사앱 설치</ActionLink></div></article><article className="app-install driver"><span className="app-icon"><Icon name="mobile" width={28} height={28}/></span><div><div className="app-title"><h3>DELIVO 기사앱</h3><span>출시</span></div><p>회사 초대 후 일정·수량·공지·채팅 확인</p><ActionLink kind="driver_app" placement="apps" className="app-store-link">Google Play에서 기사앱 설치</ActionLink></div></article></div><div id="status" className="upcoming"><span>다음 서비스</span><p><i className="dot orange"/>용차앱 <b>출시 예정</b></p><p><i className="dot black"/>Delivo jobs <b>출시 준비</b></p><small>현재 운영관리 서비스와 별도로 준비 중입니다.</small></div></section>
 
-      <section id="pricing" className="section pricing-section">
-        <div className="shell">
-          <div className="intro centered">
-            <p className="kicker dark">SUBSCRIPTION</p>
-            <h2>
-              회사 규모에 맞춰
-              <br />
-              필요한 범위만 선택하세요.
-            </h2>
-            <p>표시 금액은 부가가치세 포함입니다.</p>
-          </div>
-          <div className="plan-grid">
-            {plans.map((plan) => (
-              <article className={plan.tone} key={plan.name}>
-                <span>{plan.name}</span>
-                <h3>{plan.price}</h3>
-                <p>{plan.desc}</p>
-                <ul>
-                  {plan.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <a href={COMPANY_PRICING} target="_blank" rel="noreferrer">
-                  회사웹에서 자세히 보기 →
-                </a>
-              </article>
-            ))}
-          </div>
-          <p className="pricing-note">Premium·Premium Gold 결제수단과 구독 시작 방법은 서비스 내 최신 안내를 기준으로 적용됩니다.</p>
-        </div>
-      </section>
+      <section id="faq" className="section faq-section"><div className="shell faq-layout"><div className="section-heading"><p className="eyebrow">시작 전 확인하세요</p><h2>자주 묻는 질문</h2><p>더 궁금한 점은<br/>카카오로 편하게 문의하세요.</p></div><div className="faq-list">{faqs.map(faq => <details key={faq.question}><summary>{faq.question}<Icon name="plus"/></summary><div className="faq-answer"><p>{faq.answer}</p>{faq.question.includes("이메일") && <ActionLink kind="kakao" placement="faq_auth_help" className="text-button" showIcon={false}>가입 도움 요청하기 <Icon name="arrow"/></ActionLink>}</div></details>)}</div></div></section>
 
-      <section id="status" className="section status-section">
-        <div className="shell status-grid">
-          <div>
-            <p className="kicker">RELEASE STATUS</p>
-            <h2>
-              회사앱과 기사앱은 출시,
-              <br />
-              다음 서비스는 준비 중입니다.
-            </h2>
-            <p>회사앱과 기사앱은 Google Play에 정식 출시되었으며, Delivo jobs는 출시를 준비하고 있습니다.</p>
-          </div>
-          <div className="status-list">
-            <article>
-              <b>회사앱</b>
-              <span className="live">출시</span>
-              <p>기사·근무·노선·정산·운영관리 · <a href={COMPANY_PLAY} target="_blank" rel="noreferrer">설치 →</a></p>
-            </article>
-            <article>
-              <b>기사앱</b>
-              <span className="live">출시</span>
-              <p>달력·수량·수입·공지·회사채팅 · <a href={DRIVER_PLAY} target="_blank" rel="noreferrer">설치 →</a><small>회사 초대 후 사용</small></p>
-            </article>
-            <article>
-              <b>용차앱</b>
-              <span className="planned">출시 예정</span>
-              <p>요청·신청·배차·수량·정산</p>
-            </article>
-            <article>
-              <b>Delivo jobs</b>
-              <span className="preparing">출시 준비</span>
-              <p>구인공고·지원자·기사찾기·회사요청</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="cta">
-        <div className="shell cta-grid">
-          <div>
-            <p>DELIVO FOR DELIVERY COMPANIES</p>
-            <h2>
-              홈페이지에서 확인하고,
-              <br />
-              회사웹에서 무료로 시작하세요.
-            </h2>
-            <span>회사 등록 후 기사를 초대하면 기사앱과 업무가 연결됩니다.</span>
-          </div>
-          <div>
-            <a className="button primary" href={COMPANY_WEB} target="_blank" rel="noreferrer">
-              회사웹 무료 시작
-            </a>
-            <a className="button white" href={COMPANY_PLAY} target="_blank" rel="noreferrer">
-              회사앱 설치
-            </a>
-            <a className="button driver-store" href={DRIVER_PLAY} target="_blank" rel="noreferrer">
-              기사앱 설치
-            </a>
-            <a className="button outline" href={COMPANY_LOGIN} target="_blank" rel="noreferrer">
-              회사 로그인
-            </a>
-            <a className="button outline" href={COMPANY_PRICING} target="_blank" rel="noreferrer">
-              요금제 확인
-            </a>
-            <a className="cta-support" href={KAKAO} target="_blank" rel="noreferrer">
-              Premium 체험·도입 문의는 카카오톡 고객센터 →
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <footer>
-        <div className="shell footer-grid">
-          <div className="footer-logo">
-            <Image src="/images/delivo-logo.png" alt="DELIVO" fill className="contain" />
-          </div>
-          <div>
-            <b>BGK(비지케이)</b>
-            <span>대표 장수빈 · 사업자등록번호 692-75-00296</span>
-            <span>경기도 화성시 동탄구 동탄중심상가2길 26-21, 603-S206호(반송동, 로드프라자)</span>
-            <span>010-3015-2717 · bgkcogito@naver.com</span>
-          </div>
-          <nav>
-            <a href={`${COMPANY_WEB}/privacy`} target="_blank" rel="noreferrer">
-              개인정보처리방침
-            </a>
-            <a href={`${COMPANY_WEB}/terms`} target="_blank" rel="noreferrer">
-              이용약관
-            </a>
-            <a href={`${COMPANY_WEB}/account-deletion`} target="_blank" rel="noreferrer">
-              계정 삭제
-            </a>
-            <a href="https://bgkcogito.co.kr" target="_blank" rel="noreferrer">
-              BGK
-            </a>
-          </nav>
-          <p>© {new Date().getFullYear()} BGK. DELIVO.</p>
-        </div>
-      </footer>
+      <section className="final-cta shell"><div><p className="eyebrow">DELIVO FOR YOUR TEAM</p><h2>업무의 흐름을 유연하게.</h2><p>무료 기본관리부터 시작하거나, 우리 회사에 맞는지 먼저 상담하세요.</p></div><div className="final-actions"><ActionLink kind="signup" placement="final" className="button primary">회사 무료가입</ActionLink><ActionLink kind="kakao" placement="final" className="button secondary">가입 전 카카오 상담</ActionLink></div></section>
     </main>
-  );
+    <footer className="site-footer"><div className="shell"><div className="footer-top"><a className="footer-brand" href="#top"><Image src="/images/delivo-logo.png" alt="DELIVO" width={184} height={71} sizes="140px"/></a><p>회사와 기사의 업무를 연결합니다.</p><a href={SITE.bgk} target="_blank" rel="noopener noreferrer">BGK 회사소개 <Icon name="arrow"/></a></div><div className="footer-bottom"><div><b>비지케이(BGK)</b><p>대표 장수빈 · 사업자등록번호 692-75-00296</p><p>경기도 화성시 동탄구 동탄중심상가2길 26-21, 603-S206호(반송동, 로드프라자)</p><p><a href={SITE.telephone}>{SITE.phone}</a><span aria-hidden="true"> · </span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p><small>© 2026 BGK. DELIVO.</small></div><nav aria-label="서비스·정책"><a href={SITE.login}>회사 로그인</a><a href={`${SITE.companyWeb}/privacy`}>개인정보처리방침</a><a href={`${SITE.companyWeb}/terms`}>이용약관</a><a href={`${SITE.companyWeb}/account-deletion`}>계정 삭제</a></nav></div></div></footer>
+    <nav className="mobile-cta" aria-label="빠른 가입 및 상담"><ActionLink kind="signup" placement="mobile_sticky" className="button primary" showIcon={false}>무료 회사가입</ActionLink><ActionLink kind="kakao" placement="mobile_sticky" className="button secondary">카카오 상담</ActionLink></nav>
+    <LandingEvents/>
+  </>;
 }
