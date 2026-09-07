@@ -8,7 +8,7 @@ export default function Header() {
     <div className="shell header-inner">
       <a href="#top" className="brand" aria-label="DELIVO 홈페이지 처음으로"><Image src="/images/delivo-logo.png" alt="DELIVO" width={184} height={71} sizes="146px" className="brand-image" preload /></a>
       <nav className="desktop-nav" aria-label="주요 메뉴">{links.map(([label,href]) => <a href={href} key={href}>{label}</a>)}</nav>
-      <div className="header-actions"><a className="login-link" href={SITE.login}>회사 로그인</a><ActionLink kind="signup" placement="header" className="button primary small" showIcon={false}>9월 14일 체험</ActionLink></div>
+      <div className="header-actions"><a className="login-link" href={SITE.login}>회사 로그인</a><ActionLink kind="signup" placement="header" className="button primary small" showIcon={false}>Premium 14일 체험</ActionLink></div>
       <details className="mobile-menu" id="mobile-menu"><summary aria-label="메뉴 열기"><Icon name="menu"/></summary><nav aria-label="모바일 메뉴">{links.map(([label,href]) => <a href={href} key={href}>{label}</a>)}<a href="#ecosystem">앱 설치</a><a href={SITE.login}>회사 로그인</a></nav></details>
     </div>
   </header>;
